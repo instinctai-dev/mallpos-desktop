@@ -1,0 +1,23 @@
+/* Design tokens. Fork: change the brand/accent values here and everything follows. */
+:root, :root[data-theme='light'] {
+  --bg: #f4f6fa; --surface: #ffffff; --surface-2: #f0f3f8; --border: #e2e7ef;
+  --text: #1c2433; --text-muted: #6b7686;
+  --primary: #3b6cf6; --primary-contrast: #ffffff; --primary-soft: #e8eefe;
+  --success: #16a34a; --success-soft: #dcfce7; --warning: #d97706; --warning-soft: #fef3c7;
+  --danger: #dc2626; --danger-soft: #fee2e2; --info: #0891b2; --info-soft: #cffafe;
+  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 4px 14px rgba(16,24,40,.06);
+  --radius: 10px; --radius-sm: 6px; --sidebar-w: 240px; --topbar-h: 60px;
+  --chart-1: #3b6cf6; --chart-2: #16a34a; --chart-3: #d97706; --chart-4: #dc2626; --chart-5: #8b5cf6; --chart-6: #0891b2;
+  --font: 'Segoe UI', Tahoma, 'Noto Sans Arabic', system-ui, sans-serif;
+}
+:root[data-theme='dark'] {
+  --bg: #0a1322; --surface: #0f1b31; --surface-2: #142540; --border: #1c2e4e;
+  --text: #e9effc; --text-muted: #8da3c8; --sidebar: #0b1629;
+  --primary: #1f6bff; --primary-contrast: #ffffff; --primary-soft: #11306a;
+  --success: #34d399; --success-soft: #0c3a2b; --warning: #fbbf24; --warning-soft: #3d2e0c;
+  --danger: #f87171; --danger-soft: #451a1a; --info: #38bdf8; --info-soft: #0c3550;
+  --shadow: 0 1px 2px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.28);
+  --accent-blue: #1f4fd8; --accent-green: #0e8f55; --accent-purple: #6a3cd6; --accent-orange: #f08a0b;
+  --total: #2f8cff;
+}
+:root, :root[data-theme='light'] { --sidebar: #ffffff; --accent-blue: #2f5bea; --accent-green: #16a34a; --accent-purple: #7c4dff; --accent-orange: #f59e0b; --total: #2563eb; }
