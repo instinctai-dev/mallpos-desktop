@@ -1,7 +1,7 @@
 {
   "name": "mallpos",
   "productName": "MallPOS",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Offline-first desktop app template: Electron + React + Vite + TypeScript + SQLite",
   "main": "dist-electron/electron/main.js",
   "author": "instinctai-dev",
