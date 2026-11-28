@@ -159,3 +159,8 @@
 .pos-dark-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
 @media (max-width: 1280px) { .pos-split { grid-template-columns: minmax(0, 1fr) 340px; } .prod-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cat-row { grid-template-columns: repeat(5, 1fr); } }
 @media print { .sidebar, .topbar, .cart, .overlay .modal-head, .overlay .modal-foot { display: none !important; } }
+
+/* Home: show two rows of products, the rest scrolls inside the grid (matches the design's dashboard layout) */
+.prod-grid:not(.big) { max-height: 392px; overflow-y: auto; padding-inline-end: 4px; }
+.prod-grid::-webkit-scrollbar { width: 6px; }
+.prod-grid::-webkit-scrollbar-thumb { background: #243553; border-radius: 3px; }

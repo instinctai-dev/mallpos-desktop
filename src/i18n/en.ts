@@ -13,7 +13,7 @@ const en = {
   'topbar.notifications': 'Notifications', 'topbar.noNotifications': 'No notifications',
   'topbar.clear': 'Clear all', 'topbar.logout': 'Sign out', 'topbar.profile': 'Change password',
   'auth.title': 'Sign in', 'auth.username': 'Username', 'auth.password': 'Password', 'auth.submit': 'Sign in',
-  'auth.defaultHint': 'First run: admin / admin123 (you will be asked to change it).',
+  'auth.defaultHint': 'Demo logins: admin / admin123 (must be changed on first login), ahmed / ahmed123 (cashier).',
   'auth.changeTitle': 'Change password', 'auth.old': 'Current password', 'auth.new': 'New password (min 6)',
   'auth.mustChange': 'You must change the default password before continuing.',
   'dash.title': 'Overview', 'dash.totalItems': 'Total items', 'dash.activeItems': 'Active items',

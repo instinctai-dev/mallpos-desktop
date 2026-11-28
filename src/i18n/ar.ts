@@ -15,7 +15,7 @@ const ar: Record<Key, string> = {
   'topbar.notifications': 'الإشعارات', 'topbar.noNotifications': 'لا توجد إشعارات',
   'topbar.clear': 'مسح الكل', 'topbar.logout': 'تسجيل الخروج', 'topbar.profile': 'تغيير كلمة المرور',
   'auth.title': 'تسجيل الدخول', 'auth.username': 'اسم المستخدم', 'auth.password': 'كلمة المرور', 'auth.submit': 'دخول',
-  'auth.defaultHint': 'أول تشغيل: admin / admin123 (سيُطلب منك تغييرها).',
+  'auth.defaultHint': 'دخول تجريبي: admin / admin123 (يجب تغييرها)، ahmed / ahmed123 (كاشير).',
   'auth.changeTitle': 'تغيير كلمة المرور', 'auth.old': 'كلمة المرور الحالية', 'auth.new': 'كلمة المرور الجديدة (6 على الأقل)',
   'auth.mustChange': 'يجب تغيير كلمة المرور الافتراضية قبل المتابعة.',
   'dash.title': 'نظرة عامة', 'dash.totalItems': 'إجمالي العناصر', 'dash.activeItems': 'العناصر النشطة',

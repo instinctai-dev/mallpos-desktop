@@ -1,43 +1,57 @@
-# Desktop App Template
+# MallPOS
 
-Offline-first Windows desktop app base: **Electron + React + Vite + TypeScript + better-sqlite3**.
-Click "Use this template" on GitHub (or fork) to start a new system.
+Offline desktop retail point of sale for Windows. Electron + React + Vite + TypeScript + SQLite (better-sqlite3). No server and no internet needed: all data lives in a local SQLite file.
 
-## Included
-- Secure IPC: context isolation, sandboxed preload with channel allow-list, every call returns `{ok,data|error}`, session + role checks in the main process, CSP
-- SQLite with versioned migrations (`electron/db/migrations`), generic CRUD `Repository`, entity registry with per-role access (`electron/entities.ts`)
-- Backup (online `db.backup`) and validated restore with automatic safety copy
-- Auth with roles (admin / manager / user), scrypt hashes, login throttle, forced default-password change, user management page
-- i18n English + Arabic with RTL (`src/i18n`), light/dark/system theme from CSS tokens (`src/styles/tokens.css`)
-- UI kit (`src/ui`): sidebar layout, topbar (search, notifications, user menu), stat cards, data table (server-side search/sort/pagination), modal, form fields, donut/line/bar charts (SVG, no deps), badges, toasts
-- Export PDF / Excel (.xlsx) / CSV / JSON from any table or report via `<ExportButton getData=... />`; import JSON/CSV via `entity(name).import()`
-- Receipt printing (80mm) and HTML to PDF (`electron/print.ts`, `electron/receipt.ts`)
-- Settings page (language, theme, company/receipt info, backup/restore)
-- CI: lint, typecheck, tests, build. Release workflow builds the Windows NSIS installer and publishes a GitHub Release on `v*` tags.
+Built on [desktop-app-template](https://github.com/instinctai-dev/desktop-app-template).
 
-## Develop
+## Download
+
+Get the Windows installer (`MallPOS-Setup-<version>.exe`) from the [latest release](https://github.com/instinctai-dev/mallpos-desktop/releases/latest).
+The installer is unsigned, so Windows SmartScreen may ask you to confirm ("More info", then "Run anyway").
+
+Demo logins: `admin / admin123` (you must change this password on first login), `ahmed / ahmed123` (cashier), `nour / nour123` (cashier).
+The app starts with demo products, customers and 30 days of sales. Admin can wipe them in Settings, then enter real data.
+
+## Features
+
+- **Home**: product catalog by category, live cart ("Current Sale"), quick actions (scan barcode, add customer, return item, open drawer), recent sales, top sellers
+- **POS**: full-screen selling with barcode or text search, discounts, tax, three payment methods (cash with change, card, mobile wallet), receipt printing and preview (80mm)
+- **Sales**: history with filters, receipt lookup, reprint, returns/refunds that restore stock
+- **Products**: create, edit, delete or archive, categories, image upload or emoji icon, SKU and barcode uniqueness checks, CSV/JSON import, export
+- **Inventory**: stock levels, low and out-of-stock filters, stock adjustments with a movement history
+- **Customers**: profiles, discounts, loyalty points, purchase history
+- **Reports**: revenue, profit, tax, refunds, daily revenue chart, payment split, top products, date ranges
+- **Settings**: store name, address, currency, tax rate, loyalty rules, receipt footer, language (English / Arabic with RTL), dark/light theme, backup and restore, clear demo data
+- Roles (admin / manager / cashier), user management, export to PDF / Excel / CSV / JSON
+
+## Screenshots
+
+Rendered from the running app (Electron under a virtual display), not mockups.
+
+| | |
+|---|---|
+| ![Login](docs/screenshots/00-login.png) | ![Home](docs/screenshots/01-home.png) |
+| ![POS](docs/screenshots/02-pos.png) | ![Sales](docs/screenshots/03-sales.png) |
+| ![Products](docs/screenshots/04-products.png) | ![Inventory](docs/screenshots/05-inventory.png) |
+| ![Customers](docs/screenshots/06-customers.png) | ![Reports](docs/screenshots/07-reports.png) |
+| ![Settings](docs/screenshots/08-settings.png) | ![POS cart](docs/screenshots/09-pos-cart.png) |
+
+## Build from source
+
 ```
-npm install
-npm run dev        # Vite + Electron with hot reload for the UI
-npm run lint && npm run typecheck && npm test
-npm run dist       # builds the Windows installer into ./release (run on Windows)
+npm install          # also rebuilds better-sqlite3 for Electron
+npm run dev          # run in development
+npm run typecheck && npm run lint
+npm run build        # compile renderer + main
+npm run dist         # build the Windows installer into release/ (run on Windows)
 ```
-Default login on a fresh database: `admin` / `admin123` (you must change it on first sign-in).
-Note: `npm install` rebuilds better-sqlite3 for Electron. To run the DB tests locally run `npm rebuild better-sqlite3` first (CI does this).
 
-## Make a new system from this template
-1. Rename in `package.json` (`name`, `productName`, `build.appId`) and `index.html` title; set `app.name` in `src/i18n/*`.
-2. Add tables as new migrations (`electron/db/migrations/00N_*.ts`, register in `migrations.ts`). Remove `002_example.ts`, the `items` entity, and the Items/Dashboard demo when you no longer need them.
-3. Register each table in `electron/entities.ts` (columns, searchable, validation, role access).
-4. Copy `src/pages/Items.tsx` for each CRUD screen; add routes in `src/App.tsx` and links in `NAV` (`src/ui/Layout.tsx`).
-5. Add strings to both `en.ts` and `ar.ts` (a test fails if keys differ).
-6. Add `build/icon.ico` (256x256) for a custom installer icon.
-7. Release: `git tag v1.0.0 && git push --tags`.
+Unit tests (`npm test`) run on plain Node, so first run `npm rebuild better-sqlite3`; afterwards run `npx electron-builder install-app-deps` before starting Electron again.
 
-## Layout
-```
-electron/   main process: db, migrations, repository, ipc, auth, backup, export, print
-shared/     types shared by main and renderer
-src/        React app: pages, ui kit, i18n, theme, auth
-tests/      vitest (db, csv/json/xlsx, receipt, i18n parity)
-```
+To publish a release, push a tag: `git tag v1.0.0 && git push origin v1.0.0`. The GitHub Actions workflow builds the installer on Windows and attaches it to the release.
+
+Regenerate the screenshots: `npm run build && xvfb-run -a npx electron --no-sandbox scripts/screenshots.cjs` (Linux).
+
+## Data
+
+SQLite file `app.db` (check Settings > Backup) under the app's user data folder. Use Settings > Backup & restore for copies.
